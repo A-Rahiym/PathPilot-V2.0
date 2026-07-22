@@ -4,6 +4,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { ArrowLeft, Navigation as NavIcon } from 'lucide-react-native';
 import type { RootStackParamList } from '../navigation/types';
 import AppMapView from '../features/map/components/MapView';
+import MyLocationButton from '../features/map/components/MyLocationButton';
 import StatusBar from '../components/StatusBar';
 import { useMapController } from '../features/map/hooks/useMapController';
 import { colors, typography, spacing, borderRadius } from '../theme';
@@ -38,6 +39,8 @@ export default function Navigation() {
           <StatusBar />
         </View>
       </View>
+
+      <MyLocationButton style={styles.locateButton} />
 
       {destination && (
         <View style={styles.bottomCard}>
@@ -76,6 +79,11 @@ const styles = StyleSheet.create({
     paddingTop: 40,
     paddingHorizontal: spacing.xl,
     gap: spacing.sm,
+  },
+  locateButton: {
+    position: 'absolute',
+    bottom: 180,
+    right: spacing.md,
   },
   backButton: {
     width: 40,
