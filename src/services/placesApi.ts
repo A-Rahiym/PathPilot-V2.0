@@ -1,4 +1,6 @@
-import { API_KEYS } from '../constants';
+import Config from 'react-native-config';
+
+const key = Config.GOOGLE_MAPS_API_KEY;
 
 export interface PlaceSuggestion {
   place_id: string;
@@ -15,7 +17,7 @@ const BASE_URL = 'https://maps.googleapis.com/maps/api';
 
 export async function fetchAutocomplete(input: string): Promise<PlaceSuggestion[]> {
   if (!input.trim()) return [];
-  const url = `${BASE_URL}/place/autocomplete/json?input=${encodeURIComponent(input)}&key=${API_KEYS.googlePlaces}`;
+  const url = `${BASE_URL}/place/autocomplete/json?input=${encodeURIComponent(input)}&key=${key}`;
   const res = await fetch(url);
   const data = await res.json();
   if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
@@ -29,7 +31,7 @@ export async function fetchAutocomplete(input: string): Promise<PlaceSuggestion[
 }
 
 export async function fetchPlaceDetails(placeId: string): Promise<PlaceDetails | null> {
-  const url = `${BASE_URL}/place/details/json?place_id=${placeId}&fields=geometry,formatted_address&key=${API_KEYS.googlePlaces}`;
+  const url = `${BASE_URL}/place/details/json?place_id=${placeId}&fields=geometry,formatted_address&key=${key}`;
   const res = await fetch(url);
   const data = await res.json();
   if (data.status !== 'OK' || !data.result?.geometry?.location) {
