@@ -1,6 +1,9 @@
+import Config from "react-native-config";
+
+const key = Config.GOOGLE_MAPS_API_KEY;
 export const API_KEYS = {
-  googleMaps: '',
-  googlePlaces: '',
+  googleMaps: key,
+  googlePlaces: key,
   googleGenerativeAI: '',
 } as const;
 
