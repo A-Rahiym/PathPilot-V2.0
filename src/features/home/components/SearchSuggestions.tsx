@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { MapPin } from 'lucide-react-native';
 import type { PlaceSuggestion } from '../../../services/placesApi';
 import { colors, typography, spacing, borderRadius } from '../../../theme';
@@ -14,23 +14,19 @@ export default function SearchSuggestions({ suggestions, onSelect }: Props) {
 
   return (
     <View style={styles.container}>
-      <FlatList
-        data={suggestions}
-        keyExtractor={(item) => item.place_id}
-        keyboardShouldPersistTaps="handled"
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            style={styles.row}
-            onPress={() => onSelect(item)}
-            accessibilityLabel={item.description}
-          >
-            <MapPin size={18} color={colors.textSecondary} />
-            <Text style={styles.text} numberOfLines={2}>
-              {item.description}
-            </Text>
-          </TouchableOpacity>
-        )}
-      />
+      {suggestions.map((item) => (
+        <TouchableOpacity
+          key={item.place_id}
+          style={styles.row}
+          onPress={() => onSelect(item)}
+          accessibilityLabel={item.description}
+        >
+          <MapPin size={18} color={colors.textSecondary} />
+          <Text style={styles.text} numberOfLines={2}>
+            {item.description}
+          </Text>
+        </TouchableOpacity>
+      ))}
     </View>
   );
 }
