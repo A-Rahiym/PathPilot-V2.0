@@ -12,8 +12,8 @@ interface Props {
 export default function StatusBar({ bluetoothStatus = 'disconnected' }: Props) {
 
   const [address, setAddress] = useState('');
-  const key = config.GOOGLE_MAPS_API_KEY || 'AIzaSyA-placeholder';
-  console.log('Google Maps API Key:', key);
+  const key = config.GOOGLE_MAPS_API_KEY;
+  
   useEffect(() => {
     Geolocation.getCurrentPosition(
       async (pos) => {

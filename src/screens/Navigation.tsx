@@ -20,7 +20,6 @@ export default function Navigation() {
   const { animateTo, addMarker } = useMapController();
   const dispatch = useAppDispatch();
 
-  console.log('Navigation params:', { destination, latitude, longitude });
 
   useEffect(() => {
     Geolocation.getCurrentPosition(
