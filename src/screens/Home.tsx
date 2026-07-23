@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { View, Text, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
 import { Mic, Navigation, MapPin, Eye } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
+import Geolocation from '@react-native-community/geolocation';
 import HomeAppBar from '../features/home/components/HomeAppBar';
 import HomeSearchBar from '../features/home/components/HomeSearchBar';
 import SearchSuggestions from '../features/home/components/SearchSuggestions';
@@ -18,6 +19,7 @@ export default function Home() {
   const [transcript, setTranscript] = useState('');
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<PlaceSuggestion[]>([]);
+  const [userLocation, setUserLocation] = useState<{ latitude: number; longitude: number } | null>(null);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
 
   const toggleListening = async () => {
@@ -27,6 +29,17 @@ export default function Home() {
       await speechToText.startListening();
     }
   };
+
+  useEffect(() => {
+    Geolocation.getCurrentPosition(
+      (pos) => setUserLocation({
+        latitude: pos.coords.latitude,
+        longitude: pos.coords.longitude,
+      }),
+      () => {},
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }, []);
 
   useEffect(() => {
     speechToText.setCallbacks({
@@ -45,15 +58,16 @@ export default function Home() {
     setQuery(text);
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(async () => {
-      const results = await fetchAutocomplete(text);
+      const results = await fetchAutocomplete(text, userLocation ?? undefined);
       setSuggestions(results);
     }, 300);
-  }, []);
+  }, [userLocation]);
 
   const handleSelectSuggestion = useCallback(async (suggestion: PlaceSuggestion) => {
     setSuggestions([]);
     setQuery(suggestion.description);
     const details = await fetchPlaceDetails(suggestion.place_id);
+    console.log('Place details:', details);
     if (details) {
       navigation.navigate('Navigation', {
         destination: details.formatted_address,
