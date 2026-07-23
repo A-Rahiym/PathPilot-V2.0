@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useSelector } from 'react-redux';
@@ -12,10 +12,20 @@ interface Props {
 
 export default function AppMapView({ onRegionChange, style }: Props) {
   const { center, markers, polylines } = useSelector((s: RootState) => s.map);
+  const mapRef = useRef<MapView>(null);
+
+  useEffect(() => {
+    mapRef.current?.animateToRegion({
+      ...center,
+      latitudeDelta: MAP_DEFAULTS.initialLatitudeDelta,
+      longitudeDelta: MAP_DEFAULTS.initialLongitudeDelta,
+    }, 500);
+  }, [center]);
 
   return (
     <View style={[styles.container, style]}>
       <MapView
+        ref={mapRef}
         provider={PROVIDER_GOOGLE}
         style={styles.map}
         initialRegion={{
