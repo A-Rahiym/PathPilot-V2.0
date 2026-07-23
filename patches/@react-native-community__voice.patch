@@ -1,0 +1,74 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 091c5ae155f53ffde3318305dc7f4c3fbd3357c8..c88632007d2f3a922d9a18f70739ea8353717e3f 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -2,30 +2,24 @@ apply plugin: 'com.android.library'
+ 
+ repositories {
+     mavenLocal()
+-    jcenter()
++    mavenCentral()
+     maven {
+-        // For developing the library outside the context of the example app, expect `react-native`
+-        // to be installed at `./node_modules`.
+         url "$projectDir/../node_modules/react-native/android"
+     }
+     maven {
+-        // For developing the example app.
+         url "$projectDir/../../react-native/android"
+     }
+ }
+ 
+-def DEFAULT_COMPILE_SDK_VERSION = 23
+-def DEFAULT_BUILD_TOOLS_VERSION = "23.0.2"
+-def DEFAULT_TARGET_SDK_VERSION = 23
+-def DEFAULT_SUPPORT_LIB_VERSION = "23.1.1"
++def DEFAULT_COMPILE_SDK_VERSION = 34
++def DEFAULT_TARGET_SDK_VERSION = 34
+ 
+ android {
+-    compileSdkVersion rootProject.hasProperty('compileSdkVersion') ? rootProject.compileSdkVersion : DEFAULT_COMPILE_SDK_VERSION
+-    buildToolsVersion rootProject.hasProperty('buildToolsVersion') ? rootProject.buildToolsVersion : DEFAULT_BUILD_TOOLS_VERSION
++    compileSdk rootProject.hasProperty('compileSdkVersion') ? rootProject.compileSdkVersion.toInteger() : DEFAULT_COMPILE_SDK_VERSION
+ 
+     defaultConfig {
+-        minSdkVersion 15
+-        targetSdkVersion rootProject.hasProperty('targetSdkVersion') ? rootProject.targetSdkVersion : DEFAULT_TARGET_SDK_VERSION
++        minSdkVersion 21
++        targetSdkVersion rootProject.hasProperty('targetSdkVersion') ? rootProject.targetSdkVersion.toInteger() : DEFAULT_TARGET_SDK_VERSION
+         versionCode 1
+         versionName "1.0"
+     }
+@@ -37,31 +31,9 @@ android {
+     }
+ }
+ 
+-buildscript {
+-    if (project == rootProject) {
+-        repositories {
+-            jcenter()
+-        }
+-        dependencies {
+-            classpath 'com.android.tools.build:gradle:1.5.0'
+-
+-            // NOTE: Do not place your application dependencies here; they belong
+-            // in the individual module build.gradle files
+-        }
+-    }
+-}
+-
+-allprojects {
+-    repositories {
+-        jcenter()
+-    }
+-}
+-
+-def supportVersion = rootProject.hasProperty('supportLibVersion') ? rootProject.supportLibVersion : DEFAULT_SUPPORT_LIB_VERSION
+-
+ dependencies {
+     implementation fileTree(dir: 'libs', include: ['*.jar'])
+     testImplementation 'junit:junit:4.12'
+-    implementation "com.android.support:appcompat-v7:${supportVersion}"
++    implementation 'androidx.appcompat:appcompat:1.6.1'
+     implementation 'com.facebook.react:react-native:+'
+ }

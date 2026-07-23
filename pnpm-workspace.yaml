@@ -1,0 +1,2 @@
+patchedDependencies:
+  '@react-native-community/voice': patches/@react-native-community__voice.patch

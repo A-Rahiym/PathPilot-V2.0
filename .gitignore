@@ -43,7 +43,7 @@ yarn-error.log
 
 # fastlane
 #
-# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate the
+# It is recommended to not store the screenshots in the git repo. Instead, use fastlane to re-generate thez
 # screenshots whenever they are needed.
 # For more information about the recommended setup visit:
 # https://docs.fastlane.tools/best-practices/source-control/
@@ -66,6 +66,11 @@ yarn-error.log
 # testing
 /coverage
 
+# Environment
+.env
+.env.local
+.env.production
+
 # Yarn
 .yarn/*
 !.yarn/patches
@@ -73,3 +78,6 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+rn-conversion/
+html/
